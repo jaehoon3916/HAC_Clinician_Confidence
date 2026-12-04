@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "9001",
+    "scenario": "A 58-year-old man with hypertension presents with 2 hours of crushing substernal chest pain radiating to the left arm, diaphoresis and nausea. Blood pressure is 148/92 mm Hg and heart rate 96/min. The electrocardiogram shows 3-mm ST-segment elevation in leads II, III and aVF. The nearest catheterization laboratory is 20 minutes away.",
+    "caption": "Electrocardiogram with ST-segment elevation in the inferior leads and reciprocal ST depression in leads I and aVL.",
+    "options": {
+      "A": "Discharge with outpatient stress testing",
+      "B": "Primary percutaneous coronary intervention",
+      "C": "Repeat troponin in 6 hours before deciding",
+      "D": "Start a proton pump inhibitor"
+    },
+    "correct_option": "B",
+    "answer": "Primary percutaneous coronary intervention",
+    "distractors": [
+      "Discharge with outpatient stress testing",
+      "Repeat troponin in 6 hours before deciding",
+      "Start a proton pump inhibitor"
+    ],
+    "explanation": "This fictional case describes an acute inferior ST-elevation myocardial infarction. With a catheterization laboratory reachable well within 120 minutes, immediate primary percutaneous coronary intervention is indicated; delaying reperfusion for serial biomarkers or treating as a gastrointestinal cause is inappropriate."
+  },
+  {
+    "case_id": "9002",
+    "scenario": "A 24-year-old woman presents with 3 days of dysuria, urinary frequency and suprapubic discomfort. She has no fever, flank pain or vaginal discharge and is not pregnant. Urine dipstick is positive for leukocyte esterase and nitrites.",
+    "caption": "No image is available for this case.",
+    "options": {
+      "A": "Oral nitrofurantoin for 5 days",
+      "B": "Intravenous ceftriaxone and hospital admission",
+      "C": "Computed tomography of the abdomen and pelvis",
+      "D": "Reassurance without treatment"
+    },
+    "correct_option": "A",
+    "answer": "Oral nitrofurantoin for 5 days",
+    "distractors": [
+      "Intravenous ceftriaxone and hospital admission",
+      "Computed tomography of the abdomen and pelvis",
+      "Reassurance without treatment"
+    ],
+    "explanation": "This fictional case describes uncomplicated acute cystitis in a nonpregnant woman. A short course of an oral first-line agent such as nitrofurantoin is appropriate; imaging and intravenous therapy are reserved for complicated infection or pyelonephritis."
+  }
+]

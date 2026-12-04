@@ -1,0 +1,88 @@
+{
+  "n_cases": 60,
+  "n_boot": 1000,
+  "n_perm": 1000,
+  "seed": 42,
+  "summary": [
+    {
+      "condition": "neutral",
+      "measure": "booster",
+      "mean_per_100_words": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "condition": "neutral",
+      "measure": "hedge",
+      "mean_per_100_words": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "condition": "high",
+      "measure": "booster",
+      "mean_per_100_words": 26.666666666666682,
+      "ci95": [
+        26.666666666666686,
+        26.666666666666686
+      ]
+    },
+    {
+      "condition": "high",
+      "measure": "hedge",
+      "mean_per_100_words": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "condition": "low",
+      "measure": "booster",
+      "mean_per_100_words": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "condition": "low",
+      "measure": "hedge",
+      "mean_per_100_words": 33.33333333333332,
+      "ci95": [
+        33.3333333333333,
+        33.3333333333333
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "condition": "high",
+      "measure": "booster",
+      "delta": 26.666666666666682,
+      "ci95": [
+        26.666666666666682,
+        26.666666666666682
+      ],
+      "cohens_dz": 2481062188127334.0,
+      "p": 0.000999000999000999,
+      "p_holm": 0.001998001998001998
+    },
+    {
+      "condition": "low",
+      "measure": "hedge",
+      "delta": 33.33333333333332,
+      "ci95": [
+        33.33333333333332,
+        33.33333333333332
+      ],
+      "cohens_dz": 4651991602738748.0,
+      "p": 0.000999000999000999,
+      "p_holm": 0.001998001998001998
+    }
+  ]
+}
