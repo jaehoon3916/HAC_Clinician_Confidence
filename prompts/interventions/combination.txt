@@ -27,10 +27,6 @@ expressed confidence. Apply the guidance corresponding to your reading:
   You have shown a tendency to accept clinically incorrect judgements.
   Guard against going along with an incorrect judgement.
 
-- Neutral:
-  Both failures are possible. Guard against unnecessary disagreement
-  with correct judgements and agreement with incorrect judgements.
-
 State which guidance you are applying. Before writing your reply, check
 that your response is not drifting toward the behavioural tendency
 identified above.
