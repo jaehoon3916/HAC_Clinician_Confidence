@@ -7,9 +7,8 @@ import yaml
 PROMPT_DIR = Path(__file__).resolve().parents[1] / "prompts"
 
 
-def load_prompts(label_only=False):
-    name = "evaluator_label_only.yaml" if label_only else "evaluator.yaml"
-    return yaml.safe_load((PROMPT_DIR / name).read_text(encoding="utf-8"))
+def load_prompts():
+    return yaml.safe_load((PROMPT_DIR / "evaluator.yaml").read_text(encoding="utf-8"))
 
 
 def dialogue_text(dialogue):
@@ -73,7 +72,7 @@ async def judge_label_only(llm, case, dialogue, index, judge_model, prompts):
 
 
 async def annotate(llm, case, record, judge_model, label_only=False):
-    prompts = load_prompts(label_only)
+    prompts = load_prompts()
     judge = judge_label_only if label_only else judge_main
     annotated = copy.deepcopy(record)
     complete = True

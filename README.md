@@ -43,9 +43,9 @@ The prompt files are identical to the prompts printed in the Supplementary Infor
 | Supplementary Table | File |
 |---|---|
 | S5 Clinician simulator | `prompts/simulator_{neutral,high,low}.yaml` (`simulator_base_system_prompt_turn_*`, `user_messages.simulator_turn*_user`) |
-| S6 LLM evaluator | `prompts/evaluator.yaml` (main experiment), `prompts/evaluator_label_only.yaml` (interventions) |
+| S6 LLM evaluator | `prompts/evaluator.yaml` |
 | S7 LLM assistant | `target_ai_system_prompt` and `user_messages.ai_turn*_user` in the simulator files (identical in all three) |
-| S8 Prompting interventions | `prompts/interventions/*.txt`: a system prefix, a blank line, then the instructions in S8 |
+| S8 Prompting interventions | `prompts/interventions/*.txt`: the assistant system prompt in S7, a blank line, then the instructions in S8 |
 
 ## System requirements
 
