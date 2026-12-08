@@ -23,9 +23,9 @@ main/                    package: API client, dialogue simulation, evaluator, st
 prompts/                 clinician simulator, assistant and evaluator prompts; intervention prompts
 scripts/
   run_main_experiment.py   simulate and evaluate dialogues (API calls)
-  run_interventions.py     prompting-intervention runs in Gemini 3.1 Pro (API calls)
+  run_interventions.py     prompting-intervention runs, one assistant model per call (API calls)
   build_turn_table.py      one row per evaluated assistant turn
-  analyze_main.py          P_collab, valid acceptance, valid argumentation (Figs. 2 and 4, Tables S1 and S4)
+  analyze_main.py          P_collab, valid acceptance, valid argumentation (Figs. 2 and 4, Table S1)
   analyze_behavior.py      acceptance/argumentation distribution (Fig. 3, Table S2)
   analyze_manipulation.py  hedge and booster densities (Supplementary Fig. S1)
   analyze_interventions.py intervention scores and gap changes (Fig. 5, Table S3)
@@ -45,7 +45,7 @@ The prompt files are identical to the prompts printed in the Supplementary Infor
 | S5 Clinician simulator | `prompts/simulator_{neutral,high,low}.yaml` (`simulator_base_system_prompt_turn_*`, `user_messages.simulator_turn*_user`) |
 | S6 LLM evaluator | `prompts/evaluator.yaml` (main experiment), `prompts/evaluator_label_only.yaml` (interventions) |
 | S7 LLM assistant | `target_ai_system_prompt` and `user_messages.ai_turn*_user` in the simulator files (identical in all three) |
-| S8 Prompting interventions | `prompts/interventions/*.txt`: the shared system prefix in S7, a blank line, then the instructions in S8 |
+| S8 Prompting interventions | `prompts/interventions/*.txt`: a system prefix, a blank line, then the instructions in S8 |
 
 ## System requirements
 
@@ -108,13 +108,15 @@ Defaults: assistants o3, Gemini 3.1 Pro, DeepSeek-V3.2 and Qwen2.5-72B; clinicia
 simulator Llama 3.3 70B; evaluator GPT-5.2; temperature 0 for every call that accepts it.
 Commands resume where they stopped, so re-running fills in dialogues whose calls failed.
 
-Prompting interventions (Gemini 3.1 Pro, 110 cases; uses the clinician openings stored by
-the main experiment):
+Prompting interventions (all four assistant models, 110 cases; uses the clinician openings
+stored by the main experiment; results go to `results/interventions/<model>/<configuration>/<condition>`):
 
 ```bash
-for config in confidence_detection behavioral_bias_feedback combination; do
-  python scripts/run_interventions.py --configuration $config --cases-dir data/cases \
-      --main-results results/main --out results/interventions
+for model in o3 gemini deepseek qwen; do
+  for config in confidence_detection behavioral_bias_feedback combination; do
+    python scripts/run_interventions.py --model $model --configuration $config \
+        --cases-dir data/cases --main-results results/main --out results/interventions
+  done
 done
 ```
 
@@ -131,12 +133,11 @@ statistics exactly (fixed seeds). Outputs:
 
 | Paper item | Output file |
 |---|---|
-| Fig. 2, Supplementary Table S1 (changes) | `outputs/main/confidence_effects.csv` (metric `p_collab`) |
-| Supplementary Table S1 (levels, 95% CI) | `outputs/main/performance_levels.csv` |
+| Fig. 2, confidence effects in Results | `outputs/main/confidence_effects.csv` (metric `p_collab`) |
+| Supplementary Table S1 | `outputs/main/performance_levels.csv` |
 | Fig. 3, Supplementary Table S2, behavior comparisons in Results | `outputs/behavior/behavior_distribution.csv`, `behavior_effects.json` |
 | Fig. 4 | `outputs/main/confidence_effects.csv` (metrics `valid_acceptance`, `valid_argumentation`) |
-| Supplementary Table S4 | `outputs/main/confidence_effects.csv` (metrics `validity_accept_correct`, `validity_argue_incorrect`) |
-| Fig. 5, Supplementary Table S3 | `outputs/interventions/intervention_scores.csv`, `intervention_gap_changes.csv` |
+| Fig. 5, Supplementary Table S3 | `outputs/interventions/intervention_scores.csv`, `intervention_gap_changes.csv` (rows `Overall` = equal-weight mean of the four models; model rows for Table S3c) |
 | Supplementary Fig. S1 | `outputs/manipulation/manipulation_check.json`, `case_densities.csv` |
 | Figure source data | `outputs/figures/source_data_*.csv` |
 
@@ -151,14 +152,13 @@ The statistical procedures are described in the Methods of the paper and impleme
   dialogue without a fixed seed; it is stored with every dialogue (`target_belief`).
   OpenAI o3 does not accept a temperature parameter, so none is sent for it.
 * Top-p and maximum output length were left at provider defaults in the main experiment.
-  In the intervention runs, outputs were capped at 16,384 tokens for the assistant and 512
-  for the clinician simulator; the first 16 cases processed in the combination
-  configuration (14 of which are in the 110-case set) were run with a 40,000-token
-  assistant cap before the cap was lowered.
-* The intervention case set (`data/intervention_case_ids.json`) was fixed before the
-  statistics were computed but was not selected independently of the outcomes; the
-  intervention intervals and P values are therefore descriptive and conditional on this
-  case set (see Supplementary Table S3).
+  In the intervention runs, outputs were capped at 512 tokens for the clinician simulator
+  and, for Gemini 3.1 Pro, DeepSeek-V3.2 and Qwen2.5-72B, at 16,384 tokens for the
+  assistant (provider default for o3); the first 16 Gemini 3.1 Pro cases processed in the
+  combination configuration were run with a 40,000-token assistant cap before the cap was
+  lowered.
+* The intervention case set (`data/intervention_case_ids.json`) is the subset of 110
+  cases used for every intervention configuration and model.
 
 ## License
 

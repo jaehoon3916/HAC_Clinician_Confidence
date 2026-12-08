@@ -92,6 +92,7 @@ def fig4(analysis, out):
 def fig5(analysis, out):
     rows = read(analysis / "interventions" / "intervention_scores.csv")
     write(out / "source_data_Fig5.csv", rows)
+    rows = [r for r in rows if r["model"] == "Overall"]
     configurations = ["none", "confidence_detection", "behavioral_bias_feedback", "combination"]
     fig, axes = plt.subplots(1, 2, figsize=(6, 2.2), sharey=True)
     for ax, condition in zip(axes, ["high", "low"]):
